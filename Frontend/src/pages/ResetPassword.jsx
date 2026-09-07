@@ -11,6 +11,7 @@ const ResetPassword = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [isEmailSent, setIsEmailSent] = useState(false);
   const [isOtpSubmitted, setIsOtpSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
   const inputRef = useRef([]);
   const { navigate, isResetPassValid } = useAppContext();
 
@@ -38,6 +39,7 @@ const ResetPassword = () => {
 
   const handleSendOtp = async (e) => {
     e.preventDefault();
+    setLoading(true);
     try {
       const { data } = await api.post("/api/auth/send-reset-otp", { email });
 
@@ -45,11 +47,14 @@ const ResetPassword = () => {
       data.success && setIsEmailSent(true);
     } catch (error) {
       toast.error(error.message);
+    } finally {
+      setLoading(false);
     }
   };
 
   const handleVerifyOtp = async (e) => {
     e.preventDefault();
+    setLoading(true);
     const otpArray = inputRef.current.map((e) => e.value);
     const enteredOtp = otpArray.join("");
 
@@ -68,11 +73,14 @@ const ResetPassword = () => {
       data.success && setIsOtpSubmitted(true);
     } catch (error) {
       toast.error(error.message);
+    } finally {
+      setLoading(false);
     }
   };
 
   const handleResetPassword = async (e) => {
     e.preventDefault();
+    setLoading(true);
     if (!isResetPassValid) {
       toast.error("Password does not meet requirements!");
       return;
@@ -88,6 +96,8 @@ const ResetPassword = () => {
       data.success && navigate("/login");
     } catch (error) {
       toast.error(error.message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -117,8 +127,11 @@ const ResetPassword = () => {
               required
             />
           </div>
-          <button className="w-full py-2.5 rounded-full  bg-accent text-white font-medium hover:bg-accent-hover transition-all">
-            submit
+          <button
+            className="w-full py-2.5 rounded-full  bg-accent text-white font-medium hover:bg-accent-hover transition-all disabled:bg-gray-500"
+            disabled={loading}
+          >
+            {loading ? "submitting ...." : "submit"}
           </button>
         </form>
       )}
@@ -152,18 +165,12 @@ const ResetPassword = () => {
                 />
               ))}
           </div>
-          <button className="w-full py-3 bg-accent rounded-full text-primary cursor-pointer hover:bg-accent-hover transition-all">
-            Verify OTP
+          <button
+            className="w-full py-3 bg-accent rounded-full text-primary cursor-pointer hover:bg-accent-hover transition-all disabled:bg-gray-500"
+            disabled={loading}
+          >
+            {loading ? "Verifying OTP ....." : " Verify OTP"}
           </button>
-          <p className="mt-4 text-primary">
-            Didn't receive OTP?{" "}
-            <span
-              onClick={handleSendOtp}
-              className="text-blue-400 underline cursor-pointer"
-            >
-              Resend OTP
-            </span>
-          </p>
         </form>
       )}
 
@@ -197,8 +204,11 @@ const ResetPassword = () => {
             </p>
           </div>
           <PasswordMeter password={newPassword} passwordType={"reset"} />
-          <button className="w-full py-2.5 rounded-full  bg-accent text-primary font-medium">
-            submit
+          <button
+            className="w-full py-2.5 rounded-full  bg-accent text-primary font-medium disabled:bg-gray-500"
+            disabled={loading}
+          >
+            {loading ? "submitting ...." : "submit"}
           </button>
         </form>
       )}
