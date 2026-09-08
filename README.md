@@ -193,7 +193,6 @@ The goal of this structure is to keep controllers lightweight while moving reusa
 
 * React
 * JavaScript
-* TypeScript
 * Tailwind CSS
 * HTML5
 * CSS3
