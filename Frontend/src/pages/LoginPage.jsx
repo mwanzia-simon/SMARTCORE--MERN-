@@ -18,10 +18,9 @@ import { signup_image } from "../assets/assets";
 const LoginPage = () => {
   const [formstate, setFormState] = useState("Login");
   const [showpassword, setShowPassword] = useState(false);
-  const { autheticateUser, loading, error, setError } =
-    useAutheticate();
+  const { autheticateUser, loading, error, setError } = useAutheticate();
 
-  const { navigate,isRegisterPassValid } = useAppContext();
+  const { navigate, isRegisterPassValid } = useAppContext();
 
   const [formdata, setFormData] = useState({
     firstName: "",
@@ -79,8 +78,8 @@ const LoginPage = () => {
 
   return (
     <div className="bg-main min-h-screen flex items-center justify-center p-10">
-      <div className="w-full grid grid-cols-1 md:grid-cols-2">
-        <div className="w-full p-10 md:p-0">
+      <div className="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="w-full md:p-10">
           <h1 className="text-3xl font-bold text-primary text-center md:text-left  mb-2">
             🧑‍💻 Smart
             <span className="text-accent">Core</span>
@@ -95,10 +94,10 @@ const LoginPage = () => {
             <div className="lg:grid lg:grid-cols-2 lg:gap-1.5">
               {formstate == "Create account" && (
                 <div className="w-full flex items-center justify-center gap-3 bg-card py-2 px-3 rounded-lg mb-3 border border-border-color">
-                  <User className="text-primary size-4" />
+                  <User className="text-primary size-4 shrink-0" />
                   <input
                     type="text"
-                    className="flex-1 outline-none bg-transparent text-primary"
+                    className="min-w-0 flex-1 outline-none bg-transparent text-primary"
                     value={formdata.firstName}
                     onChange={(e) =>
                       setFormData({ ...formdata, firstName: e.target.value })
@@ -111,10 +110,10 @@ const LoginPage = () => {
 
               {formstate == "Create account" && (
                 <div className="w-full flex items-center justify-center gap-3 bg-card py-2 px-3 rounded-lg mb-3 border border-border-color">
-                  <User className="text-primary size-4" />
+                  <User className="text-primary size-4 shrink-0" />
                   <input
                     type="text"
-                    className="flex-1 outline-none bg-transparent text-primary"
+                    className="min-w-0 flex-1 outline-none bg-transparent text-primary"
                     value={formdata.lastName}
                     onChange={(e) =>
                       setFormData({ ...formdata, lastName: e.target.value })
@@ -125,41 +124,41 @@ const LoginPage = () => {
                 </div>
               )}
             </div>
-          
-              {formstate == "Create account" && (
-                <div className="w-full flex items-center justify-center gap-3 bg-card py-2 px-3 rounded-lg mb-3 border border-border-color">
-                  <PhoneIcon className="text-primary size-4" />
-                  <input
-                    type="tel"
-                    className="flex-1 outline-none bg-transparent text-primary"
-                    value={formdata.phoneNumber}
-                    onChange={(e) =>
-                      setFormData({ ...formdata, phoneNumber: e.target.value })
-                    }
-                    placeholder="enter phone number"
-                    required
-                  />
-                </div>
-              )}
 
+            {formstate == "Create account" && (
               <div className="w-full flex items-center justify-center gap-3 bg-card py-2 px-3 rounded-lg mb-3 border border-border-color">
-                <Mail className="text-primary size-4" />
+                <PhoneIcon className="text-primary size-4 shrink-0" />
                 <input
-                  type="email"
-                  className="flex-1 outline-none bg-transparent text-primary"
-                  value={formdata.email}
+                  type="tel"
+                  className="min-w-0 flex-1 outline-none bg-transparent text-primary"
+                  value={formdata.phoneNumber}
                   onChange={(e) =>
-                    setFormData({ ...formdata, email: e.target.value })
+                    setFormData({ ...formdata, phoneNumber: e.target.value })
                   }
-                  placeholder="enter email"
+                  placeholder="enter phone number"
                   required
                 />
               </div>
+            )}
+
+            <div className="w-full flex items-center justify-center gap-3 bg-card py-2 px-3 rounded-lg mb-3 border border-border-color">
+              <Mail className="text-primary size-4 shrink-0" />
+              <input
+                type="email"
+                className="min-w-0 flex-1 outline-none bg-transparent text-primary"
+                value={formdata.email}
+                onChange={(e) =>
+                  setFormData({ ...formdata, email: e.target.value })
+                }
+                placeholder="enter email"
+                required
+              />
+            </div>
             <div className="w-full flex items-center justify-center gap-3 bg-card py-2 px-3 rounded-lg mb-3 border border-border-color">
               <Lock className="text-primary size-4" />
               <input
                 type={showpassword ? "text" : "password"}
-                className="flex-1 outline-none bg-transparent text-primary"
+                className="min-w-0 flex-1 outline-none bg-transparent text-primary"
                 value={formdata.password}
                 onChange={(e) =>
                   setFormData({ ...formdata, password: e.target.value })
@@ -232,12 +231,14 @@ const LoginPage = () => {
             )}
           </form>
         </div>
-        <div className="hidden md:flex items-center justify-center p-2">
-          <img
-            src={signup_image}
-            alt="img"
-            className="w-[100%] h-auto mx-auto"
-          />
+        <div className="w-full max-w-md mx-auto md:max-w-none">
+          <div className="hidden md:flex items-center justify-center">
+            <img
+              src={signup_image}
+              alt="img"
+              className="w-full max-w-lg h-auto"
+            />
+          </div>
         </div>
       </div>
     </div>
