@@ -307,7 +307,7 @@ Make sure you have the following installed:
 ### Clone the repository
 
 ```bash
-git clone https://github.com/mwanzia-simon/smartcore.git
+git clone https://github.com/mwanzia-simon/SMARTCORE--MERN-
 ```
 
 Navigate into the project:
