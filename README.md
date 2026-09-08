@@ -313,7 +313,7 @@ git clone https://github.com/mwanzia-simon/SMARTCORE--MERN-
 Navigate into the project:
 
 ```bash
-cd smartcore
+cd SMARTCORE--MERN-
 ```
 
 Install dependencies:
