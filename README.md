@@ -1,26 +1,45 @@
-#  SmartCore
+# SmartCore
 
 > A full-stack e-commerce and delivery management platform built with the MERN stack.
 
-**SmartCore** is a full-stack e-commerce application designed to manage the complete online shopping and order-delivery workflow. The project includes customer management, product and inventory management, order processing, authentication, payment handling, and administrative functionality.
+**SmartCore** is a full-stack e-commerce application designed to manage the complete online shopping and order-delivery workflow. The project includes customer management, product and inventory management, order processing, authentication, payment handling, delivery operations, and administrative functionality.
 
-The project is currently **under active development** and has **not been deployed yet**.
-
----
-
-##  Project Status
-
-**Status: In Development**
-
-SmartCore is currently being developed and refined. Core functionality is being implemented, while the architecture and integrations continue to evolve.
-
-Deployment will be added once the application reaches a stable release.
+The application is currently **deployed and actively under development**. Core e-commerce functionality is operational, while payment integration and some production features continue to be developed and tested.
 
 ---
 
-##  Features
+## Project Status
 
-###  Authentication & User Management
+**Status: Deployed — Active Development**
+
+SmartCore has been deployed to a production environment and is connected to a MongoDB Atlas database.
+
+The current production application supports core functionality such as:
+
+* User registration and authentication
+* Account verification
+* Product browsing
+* Product management
+* Inventory management
+* Order creation and management
+* Order status tracking
+* Administrative functionality
+* Delivery management
+* Transactional email functionality
+
+### Current Limitations
+
+Payment processing is **not currently operational in the deployed production environment**.
+
+The payment architecture and API functionality are being developed and tested, but live payment processing has not yet been fully completed.
+
+This means users may be able to create and manage orders, but payment transactions are currently unavailable or incomplete depending on the selected payment method.
+
+---
+
+## Features
+
+### Authentication & User Management
 
 * User registration and login
 * Account verification
@@ -30,9 +49,9 @@ Deployment will be added once the application reaches a stable release.
 * Profile picture uploads
 * Account activation/deactivation
 * Role-based authorization
-* Secure authentication using cookies/tokens
+* Secure authentication using HTTP-only cookies and tokens
 
-###  Products & Inventory
+### Products & Inventory
 
 * Product management
 * Product categories
@@ -42,7 +61,7 @@ Deployment will be added once the application reaches a stable release.
 * Inventory tracking
 * Admin product management
 
-###  Orders
+### Orders
 
 * Customer order creation
 * Order management
@@ -52,23 +71,32 @@ Deployment will be added once the application reaches a stable release.
 * Delivery workflow
 * Cash on Delivery (COD) support
 
-###  Payments
+### Payments
 
-SmartCore is being designed to support multiple payment methods.
+SmartCore is designed to support multiple payment methods.
 
-Current payment functionality includes work toward:
+The payment system is being developed around:
 
 * M-Pesa payment integration
 * Cash on Delivery
 * Transaction tracking
 * Linking payments to orders
 * Payment status management
+* Payment verification
 
-> Payment integrations are still being developed and tested.
+### Current Payment Status
 
-###  Email Services
+**Payment processing is currently not working in production.**
 
-SmartCore uses email functionality for account-related operations such as:
+The payment functionality is still under development and requires additional configuration and integration work before it can be used reliably in the deployed application.
+
+Cash on Delivery workflows are also being refined as part of the overall order and delivery system.
+
+---
+
+## Email Services
+
+SmartCore uses transactional email functionality for account-related operations such as:
 
 * Account verification
 * Password reset
@@ -78,13 +106,17 @@ SmartCore uses email functionality for account-related operations such as:
 
 The email functionality is structured so that email providers and templates can be managed independently from the core application logic.
 
-###  File & Image Management
+---
+
+## File & Image Management
 
 Product and user profile images are handled through **Cloudinary**.
 
-The application separates image-upload functionality from the rest of the business logic to make it easier to manage and maintain.
+The application separates image-upload functionality from the rest of the business logic to make the system easier to maintain and extend.
 
-###  Admin Dashboard
+---
+
+## Admin Dashboard
 
 Administrators can manage different aspects of the platform, including:
 
@@ -97,7 +129,11 @@ Administrators can manage different aspects of the platform, including:
 * User accounts
 * Application statistics
 
-###  Delivery Management
+The dashboard is designed to provide administrators with a centralized view of the application's operations.
+
+---
+
+## Delivery Management
 
 SmartCore includes functionality for managing delivery operations.
 
@@ -106,11 +142,13 @@ Delivery personnel can:
 * View orders assigned to them
 * Manage delivery-related order status
 * Handle Cash on Delivery orders
-* Confirm payment where applicable
+* Confirm collected payments where applicable
+
+The delivery workflow is still being refined as part of the ongoing development of the platform.
 
 ---
 
-##  Architecture
+## Architecture
 
 SmartCore follows a layered backend architecture designed to keep business logic separate from HTTP handling and database operations.
 
@@ -149,16 +187,16 @@ The goal of this structure is to keep controllers lightweight while moving reusa
 
 ---
 
-##  Tech Stack
+## Tech Stack
 
 ### Frontend
 
 * React
 * JavaScript
-* TypeScript
 * Tailwind CSS
 * HTML5
 * CSS3
+* Vite
 
 ### Backend
 
@@ -169,6 +207,7 @@ The goal of this structure is to keep controllers lightweight while moving reusa
 ### Database
 
 * MongoDB
+* MongoDB Atlas
 * Mongoose
 
 ### Authentication & Security
@@ -183,19 +222,20 @@ The goal of this structure is to keep controllers lightweight while moving reusa
 
 * Cloudinary — image and file management
 * M-Pesa — payment integration
-* Email service provider — transactional emails
+* Brevo SMTP — transactional email delivery
 
-### Development Tools
+### Development & Deployment Tools
 
 * Git
 * GitHub
 * npm
 * Postman
 * Visual Studio Code
+* Render
 
 ---
 
-##  User Roles
+## User Roles
 
 SmartCore is designed around different levels of access.
 
@@ -208,7 +248,7 @@ Customers can:
 * Browse products
 * Place orders
 * Track orders
-* Make payments
+* Make payments when payment functionality is available
 * Manage their account
 
 ### Delivery Personnel
@@ -236,7 +276,7 @@ Administrators have elevated permissions to:
 
 ---
 
-##  API Design
+## API Design
 
 SmartCore uses a RESTful API architecture.
 
@@ -254,7 +294,7 @@ The API is protected using authentication and role-based authorization where req
 
 ---
 
-##  Installation
+## Installation
 
 ### Prerequisites
 
@@ -267,13 +307,13 @@ Make sure you have the following installed:
 ### Clone the repository
 
 ```bash
-git clone https://github.com/mwanzia-simon/smartcore.git
+git clone https://github.com/mwanzia-simon/SMARTCORE--MERN-
 ```
 
 Navigate into the project:
 
 ```bash
-cd smartcore
+cd SMARTCORE--MERN-
 ```
 
 Install dependencies:
@@ -284,9 +324,9 @@ npm install
 
 ---
 
-##  Environment Variables
+## Environment Variables
 
-Create a `.env` file in the project root.
+Create the required `.env` files for the backend and development environment.
 
 Example:
 
@@ -294,24 +334,26 @@ Example:
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
-
+CLIENT_URL=your_frontend_url
+ADMIN_EMAIL=your_admin_email
+ADMIN_PASSWORD=your_admin_password
+NODE_ENV=development/production
+SMTP_USER=your_smtp_user
+SMTP_PASS=your_smtp_password
 CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret
-
-EMAIL_HOST=your_email_host
-EMAIL_PORT=your_email_port
-EMAIL_USER=your_email_username
-EMAIL_PASSWORD=your_email_password
 ```
 
-Additional environment variables may be required as more integrations are implemented.
+Additional environment variables may be required for payment providers and other external services.
 
-> Never commit your `.env` file or expose API keys, secrets, or credentials in the repository.
+For production deployments, environment variables are configured through the hosting platform rather than committed to the repository.
+
+> Never commit your `.env` file or expose API keys, secrets, credentials, or other sensitive configuration in the repository.
 
 ---
 
-##  Running the Application
+## Running the Application
 
 Start the development server with:
 
@@ -319,7 +361,7 @@ Start the development server with:
 npm run dev
 ```
 
-Or, depending on the project's scripts:
+Or:
 
 ```bash
 npm start
@@ -331,9 +373,37 @@ The application will run locally at:
 http://localhost:5000
 ```
 
+For the production deployment, the frontend is built and served through the backend application.
+
 ---
 
-##  Testing
+## Deployment
+
+SmartCore is currently deployed using **Render**.
+
+The production deployment uses:
+
+* Render for application hosting
+* MongoDB Atlas for the production database
+* Cloudinary for image management
+* Brevo SMTP for transactional email
+* Vite for building the frontend
+
+The React frontend is built into static assets and served by the Express backend, allowing the application to run as a single deployed service.
+
+### Production Status
+
+The deployed application is operational for its core e-commerce functionality.
+
+Current production limitations include:
+
+* Payment processing is not yet operational
+* Payment provider integration requires additional development and configuration
+* Some delivery and payment workflows are still being refined
+
+---
+
+## Testing
 
 API endpoints can be tested during development using tools such as **Postman**.
 
@@ -343,33 +413,63 @@ Testing currently focuses on:
 * Authorization
 * User management
 * Product management
+* Inventory
 * Orders
 * Payment workflows
+* Delivery workflows
+* Email functionality
 * External service integrations
+
+Production testing is also being performed to identify deployment-specific issues that may not appear in the local development environment.
 
 ---
 
-##  Roadmap
+## Roadmap
 
-Planned improvements include:
+### Completed
+
+* [x] Build MERN application architecture
+* [x] Implement authentication
+* [x] Implement account verification
+* [x] Implement password recovery
+* [x] Implement product management
+* [x] Implement inventory functionality
+* [x] Implement order management
+* [x] Implement role-based authorization
+* [x] Implement admin functionality
+* [x] Implement delivery functionality
+* [x] Integrate Cloudinary
+* [x] Integrate transactional email
+* [x] Migrate production database to MongoDB Atlas
+* [x] Deploy SmartCore to Render
+
+### In Progress
 
 * [ ] Complete M-Pesa payment integration
+* [ ] Make production payment processing operational
 * [ ] Complete payment transaction tracking
+* [ ] Improve payment-to-order reconciliation
+* [ ] Finalize Cash on Delivery workflow
 * [ ] Finalize delivery management workflow
-* [ ] Complete Cloudinary integration
 * [ ] Improve inventory management
 * [ ] Expand admin dashboard
 * [ ] Add comprehensive API validation
 * [ ] Improve automated testing
 * [ ] Add production error monitoring
-* [ ] Deploy frontend
-* [ ] Deploy backend
-* [ ] Configure production database
-* [ ] Configure production environment variables
+
+### Future Improvements
+
+* [ ] Improve application performance
+* [ ] Expand payment options
+* [ ] Improve delivery tracking
+* [ ] Add advanced analytics
+* [ ] Improve automated testing coverage
+* [ ] Add additional production monitoring
+* [ ] Improve user experience across devices
 
 ---
 
-##  Project Goals
+## Project Goals
 
 SmartCore is being developed to provide practical experience with:
 
@@ -382,14 +482,15 @@ SmartCore is being developed to provide practical experience with:
 * Payment processing
 * File and image management
 * Role-based systems
+* Production deployment
 * Scalable backend architecture
-* Clean and maintainable code
+* Clean and maintainable project structure
 
 ---
 
-##  What I'm Learning Through SmartCore
+## What I'm Learning Through SmartCore
 
-This project is more than just an e-commerce application. It is also a practical learning project where I am exploring how to design and build a complete full-stack system.
+This project is more than just an e-commerce application. It is also a practical learning project where I am exploring how to design, build, deploy, and maintain a complete full-stack system.
 
 Some of the concepts I'm working with include:
 
@@ -401,35 +502,42 @@ Some of the concepts I'm working with include:
 * Authorization and permissions
 * Database relationships
 * External service integrations
+* Payment integrations
 * Error handling
+* Production deployment
+* Environment configuration
 * Maintainable project structure
 
----
-
-##  Deployment
-
-SmartCore is **not currently deployed**.
-
-Deployment will be added after the application reaches a stable development milestone.
+One of the major lessons from deploying SmartCore has been understanding that an application working locally does not necessarily mean it will work identically in production. Deployment has introduced additional considerations around environment variables, cookies, frontend builds, routing, external services, and production infrastructure.
 
 ---
 
-##  Author
+## Known Issues
+
+### Payments
+
+Payment processing is currently unavailable in the deployed production environment.
+
+The payment system is still being integrated and tested. This is currently the main incomplete part of the application's production workflow.
+
+### Production Configuration
+
+Some integrations require production-specific configuration and credentials that differ from the local development environment.
+
+---
+
+## Author
 
 **Simon Mwanzia**
 
 MERN Stack Developer & IT Student
 
-GitHub: https://github.com/mwanzia-simon
+GitHub: mwanzia-simon/smartcore
 
 ---
 
-##  License
+## License
 
 This project is currently being developed as a personal project.
 
 License information will be added when the project reaches its initial release.
-
----
-
-⭐ If you're interested in the project, feel free to follow its development as SmartCore continues to evolve.
