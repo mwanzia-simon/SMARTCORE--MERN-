@@ -4,6 +4,8 @@
 
 **SmartCore** is a full-stack e-commerce application designed to manage the complete online shopping and order-delivery workflow. The project includes customer management, product and inventory management, order processing, authentication, payment handling, delivery operations, and administrative functionality.
 
+![banner_image](./docs/smartcore.png)
+
 The application is currently **deployed and actively under development**. Core e-commerce functionality is operational, while payment integration and some production features continue to be developed and tested.
 
 ---
