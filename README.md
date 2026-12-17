@@ -529,7 +529,7 @@ Some integrations require production-specific configuration and credentials that
 
 ## Author
 
-**Simon Mwanzia**
+**Simon Makau**
 
 MERN Stack Developer & IT Student
 
