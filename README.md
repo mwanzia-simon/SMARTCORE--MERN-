@@ -1,6 +1,5 @@
 # SmartCore
 
-> A full-stack e-commerce and delivery management platform built with the MERN stack.
 
 **SmartCore** is a full-stack e-commerce application designed to manage the complete online shopping and order-delivery workflow. The project includes customer management, product and inventory management, order processing, authentication, payment handling, delivery operations, and administrative functionality.
 
